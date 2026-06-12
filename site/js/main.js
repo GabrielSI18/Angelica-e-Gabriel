@@ -175,6 +175,82 @@ function heartsAnimation(canvasId) {
   })();
 }
 
+/* ============ CONVERSAS WHATSAPP ANIMADAS ============ */
+(function waChats() {
+  const phones = document.querySelectorAll(".wa-phone");
+  if (!phones.length) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    phones.forEach(p => p.querySelectorAll(".wa-msg").forEach(m => m.classList.add("shown")));
+    return;
+  }
+
+  function scrollChat(chat) {
+    chat.scrollTo({ top: chat.scrollHeight, behavior: "smooth" });
+  }
+
+  function play(phone) {
+    if (phone.dataset.playing) return;
+    phone.dataset.playing = "1";
+    phone.classList.remove("done");
+
+    const chat = phone.querySelector(".wa-chat");
+    const typing = phone.querySelector(".wa-typing");
+    const msgs = Array.from(phone.querySelectorAll(".wa-msg"));
+    msgs.forEach(m => m.classList.remove("shown"));
+    chat.scrollTo({ top: 0 });
+
+    const timers = [];
+    let delay = 600;
+
+    msgs.forEach(m => {
+      const isRecv = m.classList.contains("recv");
+      // quem manda "digita" por um tempo proporcional ao tamanho da mensagem
+      const typeTime = Math.min(420 + m.textContent.length * 16, 1900);
+
+      if (isRecv && !m.classList.contains("sticker")) {
+        const t0 = delay;
+        timers.push(setTimeout(() => { typing.classList.add("on"); scrollChat(chat); }, t0));
+        delay += typeTime;
+        timers.push(setTimeout(() => typing.classList.remove("on"), delay));
+      } else {
+        delay += 480;
+      }
+
+      timers.push(setTimeout(() => { m.classList.add("shown"); scrollChat(chat); }, delay));
+      delay += 320;
+    });
+
+    timers.push(setTimeout(() => {
+      phone.classList.add("done");
+      delete phone.dataset.playing;
+    }, delay + 400));
+    phone._timers = timers;
+  }
+
+  function reset(phone) {
+    (phone._timers || []).forEach(clearTimeout);
+    delete phone.dataset.playing;
+    phone.querySelector(".wa-typing").classList.remove("on");
+  }
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        play(en.target);
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.45 });
+
+  phones.forEach(p => {
+    io.observe(p);
+    p.addEventListener("click", () => {
+      if (p.classList.contains("done")) { reset(p); play(p); }
+    });
+  });
+})();
+
 /* ============ REVELAÇÃO COM CONFETE AZUL ============ */
 (function revealCard() {
   const card = document.getElementById("reveal-card");
@@ -315,8 +391,28 @@ document.getElementById("open-btn").addEventListener("click", () => {
 
 /* ============ ANIMAÇÕES (GSAP) ============ */
 function initAnimations() {
-  if (typeof gsap === "undefined") return; // sem CDN, o site continua funcionando
+  const prelude = document.querySelector(".prelude");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (typeof gsap === "undefined" || reduced) {
+    if (prelude) prelude.classList.add("static"); // sem animação, frases empilhadas
+    if (typeof gsap === "undefined") return;      // sem CDN, o site continua funcionando
+  }
   gsap.registerPlugin(ScrollTrigger);
+
+  // prelúdio — frases que se revezam conforme o scroll
+  if (prelude && !prelude.classList.contains("static")) {
+    const lines = gsap.utils.toArray(".prelude-line");
+    gsap.set(lines, { opacity: 0, y: 60 });
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: ".prelude", start: "top top", end: "bottom bottom", scrub: 0.5 }
+    });
+    lines.forEach((line, i) => {
+      tl.to(line, { opacity: 1, y: 0, duration: 1, ease: "power2.out" });
+      tl.to(line, { opacity: 1, duration: 0.8 }); // segura a frase na tela
+      if (i < lines.length - 1) tl.to(line, { opacity: 0, y: -60, duration: 1, ease: "power2.in" });
+    });
+    tl.to(lines[lines.length - 1], { opacity: 1, duration: 0.4 }); // respiro final
+  }
 
   // entrada do hero
   gsap.from(".reveal-hero", {

@@ -1,0 +1,18 @@
+# Fotos originais — ficam só no PC (as otimizadas estão em site/assets/img)
+*.jpg
+*.JPG
+*.jpeg
+*.JPEG
+*.png
+*.PNG
+*.HEIC
+*.heic
+BOOK NOIVADO/
+CASAMENTO/
+PRIMEIRA VIAGEM INTERNACIONAL/
+revelacao_BRYAN/
+
+# Ferramentas locais
+.claude/
+node_modules/
+.netlify/

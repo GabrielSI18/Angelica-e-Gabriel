@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gabriel &amp; Angélica — Nossa História</title>
+  <meta name="description" content="A nossa história de amor, desde 09 de agosto de 2019." />
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>" />
+</head>
+<body>
+
+  <!-- ===== TELA DE ABERTURA ===== -->
+  <div id="splash">
+    <div class="splash-inner">
+      <div class="envelope" aria-hidden="true">
+        <div class="envelope-heart">❤</div>
+      </div>
+      <h2 class="splash-title">Para você, Angélica</h2>
+      <p class="splash-sub">Uma surpresa feita com muito amor</p>
+      <button id="open-btn" type="button">Toque para abrir&nbsp;&nbsp;💌</button>
+    </div>
+  </div>
+
+  <!-- ===== PLAYER DE MÚSICA (escondido) ===== -->
+  <div id="yt-player" aria-hidden="true"></div>
+  <button id="music-toggle" type="button" aria-label="Pausar / tocar música" hidden>
+    <span class="eq"><i></i><i></i><i></i></span>
+  </button>
+
+  <!-- ===== BARRA DE PROGRESSO ===== -->
+  <div id="progress"><div id="progress-bar"></div></div>
+
+  <main id="site" hidden>
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+      <div class="hero-bg" style="background-image:url('assets/img/09-casamento-07.webp')"></div>
+      <div class="hero-overlay"></div>
+      <canvas id="hearts-canvas"></canvas>
+      <div class="hero-content">
+        <p class="hero-kicker reveal-hero">Desde 09 de agosto de 2019</p>
+        <h1 class="hero-title reveal-hero">Gabriel <span class="amp">&amp;</span> Angélica</h1>
+        <p class="hero-sub reveal-hero">a nossa história de amor</p>
+        <div class="counter reveal-hero" id="hero-counter" aria-label="Tempo juntos">
+          <div class="counter-item"><span data-c="anos">0</span><small>anos</small></div>
+          <div class="counter-item"><span data-c="meses">0</span><small>meses</small></div>
+          <div class="counter-item"><span data-c="dias">0</span><small>dias</small></div>
+          <div class="counter-item"><span data-c="horas">0</span><small>horas</small></div>
+          <div class="counter-item"><span data-c="min">0</span><small>min</small></div>
+          <div class="counter-item"><span data-c="seg">0</span><small>seg</small></div>
+        </div>
+        <p class="hero-since reveal-hero">… é esse o tempo que eu tenho a sorte de ter você na minha vida</p>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">
+        <span>deslize para viver tudo de novo</span>
+        <div class="mouse"></div>
+      </div>
+    </header>
+
+    <!-- ===== LINHA DO TEMPO ===== -->
+    <section class="timeline">
+
+      <!-- Capítulo 1 -->
+      <article class="chapter">
+        <div class="chapter-media">
+          <figure class="photo phone tilt-l"><img src="assets/img/02-primeira-figurinha.webp" alt="Nossa primeira conversa no WhatsApp" loading="lazy" /></figure>
+        </div>
+        <div class="chapter-text">
+          <span class="chapter-date">09 · 08 · 2019</span>
+          <h2>A noite em que tudo começou</h2>
+          <p>Era pra ser só mais um show no Beb's, em Contagem. Mas no meio de tanta gente, eu encontrei <em>você</em>. A gente conversou, riu, ficou… e trocou telefone. Daquela noite não ficou nenhuma foto — ficou algo melhor: <strong>a nossa primeira conversa</strong>. Uma figurinha de um lado, outra de volta… e pronto: a gente nunca mais parou de se falar. Olha aí o início de tudo, guardado até hoje.</p>
+          <blockquote class="chat-quote">“Nunca quis tanto isso kkkk”<cite>— naquela mesma madrugada</cite></blockquote>
+        </div>
+      </article>
+
+      <!-- Capítulo 2 -->
+      <article class="chapter">
+        <div class="chapter-media">
+          <figure class="photo phone tilt-r"><img src="assets/img/03-aqui-eu-ja-sabia.webp" alt="A mensagem que eu nunca vou esquecer" loading="lazy" /></figure>
+        </div>
+        <div class="chapter-text">
+          <span class="chapter-date">Aqui eu já sabia 💍</span>
+          <h2>A mensagem que eu nunca vou esquecer</h2>
+          <p>Você já estava trabalhando comigo quando me mandou uma mensagem que me tocou de um jeito que eu nunca vou esquecer. No meio da conversa, você perguntou: <em>“Cortamos os laços?”</em> — e eu respondi, sem precisar pensar:</p>
+          <blockquote class="chat-quote big">“Se depender de mim… não.”<cite>— e era verdade</cite></blockquote>
+          <p>Naquele momento eu senti que tinha algo diferente. E prometi, em silêncio, que eu faria de tudo pra que a gente desse certo.</p>
+        </div>
+      </article>
+
+      <!-- Capítulo 3 -->
+      <article class="chapter">
+        <div class="chapter-media">
+          <figure class="photo tilt-l"><img src="assets/img/04-pedido-namoro.webp" alt="O pedido de namoro" loading="lazy" /></figure>
+        </div>
+        <div class="chapter-text">
+          <span class="chapter-date">Setembro · 2019</span>
+          <h2>O sim que mudou tudo</h2>
+          <p>Em setembro de 2019, oficializamos o que o coração já sabia há tempo: era você e eu. Começava ali a melhor fase da minha vida — que dura até hoje.</p>
+        </div>
+      </article>
+
+      <!-- Capítulo 4 -->
+      <article class="chapter">
+        <div class="chapter-media">
+          <figure class="photo tilt-r"><img src="assets/img/01-primeiro-show.webp" alt="Nosso primeiro show juntos" loading="lazy" /></figure>
+        </div>
+        <div class="chapter-text">
+          <span class="chapter-date">Primeiro show juntos 🎶</span>
+          <h2>Agora de mãos dadas</h2>
+          <p>Tudo começou num show — então nada mais justo: o nosso primeiro show <strong>já namorando</strong>. Dessa vez sim, com foto pra guardar. A música mudou, o lugar mudou… mas a vontade de estar do seu lado só cresceu.</p>
+        </div>
+      </article>
+
+      <!-- Capítulo 5 -->
+      <article class="chapter">
+        <div class="chapter-media">
+          <figure class="photo tilt-l"><img src="assets/img/05-carnaval.webp" alt="Nosso primeiro carnaval juntos" loading="lazy" /></figure>
+        </div>
+        <div class="chapter-text">
+          <span class="chapter-date">Primeiro carnaval 🎉</span>
+          <h2>A festa fica melhor com você</h2>
+          <p>Nosso primeiro carnaval juntos. Entre música, risada e folia, eu já tinha certeza: qualquer lugar do mundo fica melhor com você do lado.</p>
+        </div>
+      </article>
+
+      <!-- Capítulo 6 -->
+      <article class="chapter wide">
+        <div class="chapter-text center">
+          <span class="chapter-date">Nossas primeiras escapadas ✈️</span>
+          <h2>As primeiras aventuras a dois</h2>
+          <p>A primeira foi aquela viagem <em>“escondida”</em> que só a gente sabe: uma pousadinha na Serra do Cipó, a nossa primeira aventura a dois. Depois veio Lavras Novas, na pousada Carumbé… e ali já não tinha mais dúvida: viajar com você virou a minha coisa favorita no mundo.</p>
+        </div>
+        <div class="gallery" data-lightbox>
+          <img src="assets/img/06-viagem-1.webp" alt="Primeira viagem" loading="lazy" />
+          <img src="assets/img/06-viagem-2.webp" alt="Primeira viagem" loading="lazy" />
+          <img src="assets/img/06-viagem-3.webp" alt="Primeira viagem" loading="lazy" />
+          <img src="assets/img/06-viagem-4.webp" alt="Primeira viagem" loading="lazy" />
+        </div>
+      </article>
+
+      <!-- Capítulo 7 -->
+      <article class="chapter">
+        <div class="chapter-media">
+          <figure class="photo tilt-r"><img src="assets/img/07-apartamento.webp" alt="A compra do nosso apartamento" loading="lazy" /></figure>
+        </div>
+        <div class="chapter-text">
+          <span class="chapter-date">Nosso cantinho 🏠</span>
+          <h2>De apartamento a lar</h2>
+          <p>Um dia, tomamos uma das decisões mais importantes das nossas vidas: compramos o <strong>nosso</strong> apartamento. Mobiliamos, montamos e fizemos cada detalhe do nosso jeitinho. E aquilo nos uniu ainda mais — deixou de ser um imóvel e virou o nosso lar.</p>
+        </div>
+      </article>
+
+      <!-- Capítulo 8 -->
+      <article class="chapter wide">
+        <div class="chapter-text center">
+          <span class="chapter-date">O noivado 💍</span>
+          <h2>Minha pra sempre</h2>
+          <p>De namorados a noivos: eu te pedi pra ser minha pra sempre… e você disse <em>sim</em>. Cada foto desse dia me lembra a certeza que eu sempre tive de que era com você que eu queria construir tudo.</p>
+        </div>
+        <div class="gallery" data-lightbox>
+          <img src="assets/img/08-noivos-1.webp" alt="Noivado" loading="lazy" />
+          <img src="assets/img/08-noivos-2.webp" alt="Noivado" loading="lazy" />
+          <img src="assets/img/08-book-01.webp" alt="Book de noivado" loading="lazy" />
+          <img src="assets/img/08-book-02.webp" alt="Book de noivado" loading="lazy" />
+          <img src="assets/img/08-book-03.webp" alt="Book de noivado" loading="lazy" />
+          <img src="assets/img/08-book-04.webp" alt="Book de noivado" loading="lazy" />
+          <img src="assets/img/08-book-05.webp" alt="Book de noivado" loading="lazy" />
+          <img src="assets/img/08-book-06.webp" alt="Book de noivado" loading="lazy" />
+          <img src="assets/img/08-book-07.webp" alt="Book de noivado" loading="lazy" />
+          <img src="assets/img/08-book-08.webp" alt="Book de noivado" loading="lazy" />
+          <img src="assets/img/08-book-09.webp" alt="Book de noivado" loading="lazy" />
+          <img src="assets/img/08-book-10.webp" alt="Book de noivado" loading="lazy" />
+        </div>
+      </article>
+
+      <!-- Capítulo 9 -->
+      <article class="chapter wide special">
+        <div class="chapter-text center">
+          <span class="chapter-date">14 · 09 · 2024</span>
+          <h2>O nosso “sim” 👰🤵</h2>
+          <p>Diante de Deus e de todos que amamos, eu disse <em>sim</em> pra melhor decisão da minha vida. Você estava simplesmente <strong>linda</strong> — e eu, o homem mais sortudo do mundo. Naquele dia a gente não começou nada: a gente só confirmou o que já vivia. Casamos, começamos a nossa vida juntos no nosso lar, e desde então dividir a vida com você é um privilégio gigantesco.</p>
+        </div>
+        <div class="gallery" data-lightbox>
+          <img src="assets/img/09-casamento-11.webp" alt="Casamento" loading="lazy" />
+          <img src="assets/img/09-casamento-03.webp" alt="Casamento" loading="lazy" />
+          <img src="assets/img/09-casamento-04.webp" alt="Casamento" loading="lazy" />
+          <img src="assets/img/09-casamento-05.webp" alt="Casamento" loading="lazy" />
+          <img src="assets/img/09-casamento-06.webp" alt="Casamento" loading="lazy" />
+          <img src="assets/img/09-casamento-07.webp" alt="Casamento" loading="lazy" />
+          <img src="assets/img/09-casamento-08.webp" alt="Casamento" loading="lazy" />
+          <img src="assets/img/09-casamento-09.webp" alt="Casamento" loading="lazy" />
+          <img src="assets/img/09-casamento-10.webp" alt="Casamento" loading="lazy" />
+          <img src="assets/img/09-casamento-12.webp" alt="Casamento" loading="lazy" />
+          <img src="assets/img/09-casamento-01.webp" alt="Casamento" loading="lazy" />
+        </div>
+      </article>
+
+      <!-- Capítulo 10 -->
+      <article class="chapter wide">
+        <div class="chapter-text center">
+          <span class="chapter-date">Primeira viagem internacional 🌍</span>
+          <h2>O mundo com você</h2>
+          <p>Já casados, embarcamos na nossa primeira viagem internacional. Vimos neve juntos pela primeira vez — e eu entendi de vez: não importa o destino, o meu lugar favorito do mundo sempre vai ser do seu lado.</p>
+        </div>
+        <div class="gallery" data-lightbox>
+          <img src="assets/img/10-intl-01.webp" alt="Viagem internacional" loading="lazy" />
+          <img src="assets/img/10-intl-02.webp" alt="Viagem internacional" loading="lazy" />
+          <img src="assets/img/10-intl-03.webp" alt="Neve" loading="lazy" />
+          <img src="assets/img/10-intl-04.webp" alt="Neve" loading="lazy" />
+        </div>
+      </article>
+
+      <!-- Capítulo 11 -->
+      <article class="chapter wide special bryan">
+        <div class="chapter-text center">
+          <span class="chapter-date">Nosso maior presente 👶💙</span>
+          <h2>Bryan está chegando</h2>
+          <p>E então veio a maior notícia das nossas vidas: <strong>o Bryan está a caminho</strong>. O fruto do nosso amor, o nosso menininho. E o nosso chá revelação foi do nosso jeito: só nós dois, de olhos vendados, pintando um ao outro… e quando tiramos a venda — <em>azul!</em> Era um menino. Cada momento dessa espera tem sido mágico. Eu já amo te ver sendo mãe — e mal posso esperar pra viver essa nova fase ao seu lado.</p>
+        </div>
+        <div class="reveal-wrap">
+          <figure class="reveal-card" id="reveal-card">
+            <img class="reveal-bw" src="assets/img/reveal-pb.webp" alt="O momento da revelação" />
+            <img class="reveal-color" src="assets/img/reveal-cor.webp" alt="Azul! É um menino!" />
+            <canvas class="reveal-canvas" aria-hidden="true"></canvas>
+            <button class="reveal-btn" type="button">Toque para revelar 💙</button>
+          </figure>
+        </div>
+        <div class="duo">
+          <figure class="photo tilt-l"><img src="assets/img/11-teste-gravidez.webp" alt="O teste de gravidez" loading="lazy" /></figure>
+          <figure class="photo tilt-r"><img src="assets/img/11-praia-gravidez.webp" alt="Na praia, primeiro mês de gravidez" loading="lazy" /></figure>
+        </div>
+        <div class="gallery" data-lightbox>
+          <img src="assets/img/12-revelacao-01.webp" alt="Chá revelação do Bryan" loading="lazy" />
+          <img src="assets/img/12-revelacao-02.webp" alt="Chá revelação do Bryan" loading="lazy" />
+          <img src="assets/img/12-revelacao-03.webp" alt="Chá revelação do Bryan" loading="lazy" />
+          <img src="assets/img/12-revelacao-04.webp" alt="Chá revelação do Bryan" loading="lazy" />
+          <img src="assets/img/12-revelacao-05.webp" alt="Chá revelação do Bryan" loading="lazy" />
+          <img src="assets/img/12-revelacao-06.webp" alt="Chá revelação do Bryan" loading="lazy" />
+          <img src="assets/img/12-revelacao-07.webp" alt="Chá revelação do Bryan" loading="lazy" />
+          <img src="assets/img/12-revelacao-08.webp" alt="Chá revelação do Bryan" loading="lazy" />
+          <img src="assets/img/12-revelacao-09.webp" alt="Chá revelação do Bryan" loading="lazy" />
+          <img src="assets/img/12-revelacao-12.webp" alt="Chá revelação do Bryan" loading="lazy" />
+          <img src="assets/img/12-revelacao-13.webp" alt="Chá revelação do Bryan" loading="lazy" />
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== MOSAICO DE MOMENTOS ===== -->
+    <section class="momentos">
+      <div class="chapter-text center">
+        <span class="chapter-date">E no meio disso tudo…</span>
+        <h2>Milhares de momentos só nossos</h2>
+        <p>Viagens, datas, bobeiras, abraços, lugares… cada foto aqui é um pedacinho da vida que a gente construiu. Toque em qualquer uma pra rever de pertinho.</p>
+      </div>
+      <div class="mosaic" id="mosaic" data-lightbox></div>
+    </section>
+
+    <!-- ===== CARTA FINAL ===== -->
+    <section class="letter-section">
+      <canvas id="hearts-canvas-2"></canvas>
+      <div class="letter">
+        <span class="letter-kicker">12 de junho de 2026 — Dia dos Namorados</span>
+        <h2 class="letter-title">Para você, meu amor</h2>
+        <div class="letter-body">
+          <p>Angélica,</p>
+          <p>Hoje é mais um Dia dos Namorados ao seu lado — mais um de <em>muitos</em> que ainda vamos viver juntos.</p>
+          <p>Você foi a melhor coisa que aconteceu na minha vida. É a melhor pessoa que eu já conheci. Eu amo o seu jeitinho, o seu sorriso, o seu coração, o seu cuidado com tudo e com todos. Amo a família que a gente virou e a que está chegando.</p>
+          <p>Dividir a vida com você é um privilégio gigantesco. Obrigado por cada dia desde aquela noite no Beb's — e que venham todos os outros: eu, você e o Bryan <em>(por enquanto)</em>.</p>
+          <p class="letter-love">Eu te amo demais. Hoje, amanhã e sempre.</p>
+          <p class="letter-sign">— Seu Gabriel ❤️</p>
+        </div>
+        <div class="big-heart" aria-hidden="true">❤</div>
+        <div class="counter final" id="final-counter" aria-label="Tempo juntos">
+          <div class="counter-item"><span data-c="anos">0</span><small>anos</small></div>
+          <div class="counter-item"><span data-c="meses">0</span><small>meses</small></div>
+          <div class="counter-item"><span data-c="dias">0</span><small>dias</small></div>
+          <div class="counter-item"><span data-c="horas">0</span><small>horas</small></div>
+          <div class="counter-item"><span data-c="min">0</span><small>min</small></div>
+          <div class="counter-item"><span data-c="seg">0</span><small>seg</small></div>
+        </div>
+        <p class="letter-counting">… te amando, e o contador não para nunca.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Feito com ❤ pelo Gabriel, para a Angélica · 09.08.2019 → ∞</p>
+    </footer>
+  </main>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div id="lightbox" hidden>
+    <button class="lb-close" aria-label="Fechar">×</button>
+    <button class="lb-prev" aria-label="Anterior">‹</button>
+    <img id="lb-img" src="" alt="" />
+    <button class="lb-next" aria-label="Próxima">›</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
